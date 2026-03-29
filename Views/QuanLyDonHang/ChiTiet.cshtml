@@ -1,0 +1,76 @@
+﻿@model List<nguyenhoangvu.Sieuthi.Models.ChiTietDonHang>
+
+@{
+    var dh = ViewBag.DonHang as nguyenhoangvu.Sieuthi.Models.DonHang;
+    ViewBag.Title = "Chi tiết đơn hàng";
+    Layout = "~/Views/Shared/_LayoutAdmin.cshtml";
+}
+
+<div class="max-w-4xl mx-auto bg-white shadow-lg rounded-lg p-6">
+
+    <h2 class="text-2xl font-bold text-gray-800 mb-4 border-b pb-2">
+        Chi tiết đơn hàng #@dh.MaDH
+    </h2>
+
+    <div class="grid grid-cols-2 gap-4 mb-6 text-gray-700">
+        <div>
+            <p><span class="font-semibold">Khách hàng:</span> @dh.KhachHang.HoTen</p>
+            <p><span class="font-semibold">Số điện thoại:</span> @dh.KhachHang.SDT</p>
+        </div>
+        <div>
+            <p><span class="font-semibold">Ngày đặt:</span> @dh.NgayDat.Value.ToString("dd/MM/yyyy")</p>
+            <p><span class="font-semibold">Trạng thái:</span> @dh.TrangThai</p>
+        </div>
+    </div>
+
+    <table class="min-w-full leading-normal border rounded-lg overflow-hidden">
+        <thead>
+            <tr class="bg-gray-100 text-gray-800 uppercase text-sm">
+                <th class="px-5 py-3 border-b text-left">Sản phẩm</th>
+                <th class="px-5 py-3 border-b text-center">Hình</th>
+                <th class="px-5 py-3 border-b text-center">SL</th>
+                <th class="px-5 py-3 border-b text-center">Giá</th>
+                <th class="px-5 py-3 border-b text-center">Thành tiền</th>
+            </tr>
+        </thead>
+
+        <tbody>
+            @foreach (var item in Model)
+            {
+                <tr class="text-sm">
+                    <td class="px-5 py-4 border-b font-semibold">@item.SanPham.TenSP</td>
+                    <td class="px-5 py-4 border-b text-center">
+                        <img src="@item.SanPham.HinhAnh" class="w-14 h-14 object-cover mx-auto border rounded" />
+                    </td>
+                    <td class="px-5 py-4 border-b text-center">@item.SoLuong</td>
+                    <td class="px-5 py-4 border-b text-center text-red-600">
+                        @String.Format("{0:0,0}", item.DonGia)
+                    </td>
+                    <td class="px-5 py-4 border-b text-center font-bold text-green-700">
+                        @String.Format("{0:0,0}", item.SoLuong * item.DonGia)
+                    </td>
+                </tr>
+            }
+
+            <tr class="bg-gray-50 font-bold text-lg">
+                <td colspan="4" class="px-5 py-4 text-right">Tổng tiền:</td>
+                <td class="px-5 py-4 text-center text-blue-600">
+                    @String.Format("{0:0,0}", Model.Sum(x => x.SoLuong * x.DonGia))
+                </td>
+            </tr>
+        </tbody>
+    </table>
+
+    <div class="mt-6 flex justify-between">
+        <a href="@Url.Action("Index")"
+           class="bg-gray-600 text-white px-4 py-2 rounded hover:bg-gray-700">
+            ← Quay lại danh sách
+        </a>
+
+        <a href="@Url.Action("InHoaDon", new { id = dh.MaDH })"
+           class="bg-blue-600 text-white px-4 py-2 rounded hover:bg-blue-700">
+            In hóa đơn
+        </a>
+    </div>
+
+</div>

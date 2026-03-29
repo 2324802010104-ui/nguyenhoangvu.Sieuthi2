@@ -1,0 +1,74 @@
+﻿@model List<nguyenhoangvu.Sieuthi.Models.SanPham>
+
+@{
+    ViewBag.Title = "Chi Tiết Kho Tồn - EMartKet";
+    Layout = "~/Views/Shared/_LayoutHvu.cshtml";
+}
+
+<div class="container mx-auto px-4 py-12">
+    <h2 class="text-3xl font-bold mb-6 text-center text-gray-800">Chi Tiết Kho Tồn</h2>
+
+    <table class="w-full border text-left text-sm rounded-lg overflow-hidden shadow-lg">
+        <thead class="bg-gray-100">
+            <tr>
+                <th class="p-3 border">#</th>
+                <th class="p-3 border">Tên sản phẩm</th>
+                <th class="p-3 border">Số lượng tồn</th>
+                <th class="p-3 border">Số lượng tối thiểu</th>
+                <th class="p-3 border">Giá bán</th>
+                <th class="p-3 border">Cảnh báo</th>
+            </tr>
+        </thead>
+        <tbody>
+            @for (int i = 0; i < Model.Count; i++)
+            {
+                var sp = Model[i];
+                string badgeColor;
+                string badgeText;
+
+                if (sp.SoLuongTon <= sp.SoLuongToiThieu)
+                {
+                    badgeColor = "bg-red-600 text-white";
+                    badgeText = "⚠️ Tồn kho thấp";
+                }
+                else if (sp.SoLuongTon <= sp.SoLuongToiThieu * 2)
+                {
+                    badgeColor = "bg-yellow-400 text-gray-800";
+                    badgeText = "⚠️ Gần mức tối thiểu";
+                }
+                else
+                {
+                    badgeColor = "bg-green-500 text-white";
+                    badgeText = "✅ Đủ hàng";
+                }
+
+                // Tỉ lệ tồn kho cho progress bar
+                double progress = Math.Min((double)sp.SoLuongTon / (sp.SoLuongToiThieu * 2), 1.0) * 100;
+                <tr class="hover:bg-gray-50">
+                    <td class="p-2 border">@(@i + 1)</td>
+                    <td class="p-2 border">@sp.TenSP</td>
+                    <td class="p-2 border">@sp.SoLuongTon</td>
+                    <td class="p-2 border">@sp.SoLuongToiThieu</td>
+                    <td class="p-2 border">@((sp.GiaBan.HasValue ? sp.GiaBan.Value.ToString("N0") : "0")) đ</td>
+                    <td class="p-2 border">
+                        <div class="mb-1">
+                            <span class="px-2 py-1 rounded-full text-sm font-bold @badgeColor">@badgeText</span>
+                        </div>
+                        <div class="w-full bg-gray-200 h-2 rounded-full overflow-hidden">
+                            <div style="width:@progress%" class="h-2 rounded-full @(
+                            progress < 50 ? "bg-red-500" : progress < 80 ? "bg-yellow-400" : "bg-green-500")">
+                            </div>
+                        </div>
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+
+    <div class="text-center mt-6">
+        <a href="@Url.Action("Index", "NhanVienkho")"
+           class="inline-block bg-orange-600 text-white font-bold py-2 px-6 rounded-full hover:bg-orange-700 transition">
+            Quay lại Trang Nhân Viên
+        </a>
+    </div>
+</div>

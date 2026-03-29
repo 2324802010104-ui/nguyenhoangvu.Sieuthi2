@@ -1,0 +1,27 @@
+﻿@{
+    ViewBag.Title = "Đặt hàng thành công";
+    Layout = "~/Views/Shared/_LayoutHvu.cshtml";
+}
+
+<div class="min-h-screen bg-gray-50 flex flex-col items-center justify-center py-12 px-4 sm:px-6 lg:px-8">
+    <div class="max-w-md w-full space-y-8 bg-white p-10 rounded-2xl shadow-xl text-center border-t-4 border-green-500">
+
+        <div class="mx-auto flex items-center justify-center h-24 w-24 rounded-full bg-green-100 mb-6 animate-bounce">
+            <svg class="h-12 w-12 text-green-600" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" />
+            </svg>
+        </div>
+
+        <h2 class="mt-2 text-3xl font-extrabold text-gray-900">Đặt hàng thành công!</h2>
+        <p class="mt-4 text-gray-500">Cảm ơn bạn đã tin tưởng eMarket. Đơn hàng đang được đóng gói và sẽ giao đến bạn sớm nhất.</p>
+
+        <div class="mt-8 space-y-3">
+            <a href="@Url.Action("LichSuDonHang", "KhachHang")" class="block w-full px-8 py-3 border border-transparent font-medium rounded-md text-white bg-orange-600 hover:bg-orange-700 transition shadow-lg">
+                Xem lịch sử đơn hàng
+            </a>
+            <a href="@Url.Action("Index", "SieuThi")" class="block w-full px-8 py-3 border border-gray-300 font-medium rounded-md text-gray-700 bg-white hover:bg-gray-50 transition">
+                Tiếp tục mua sắm
+            </a>
+        </div>
+    </div>
+</div>

@@ -1,0 +1,105 @@
+﻿@model List<nguyenhoangvu.Sieuthi.Models.DonHang>
+
+@{
+    ViewBag.Title = "Quản lý đơn hàng";
+    Layout = "~/Views/Shared/_LayoutAdmin.cshtml";
+}
+
+<div class="bg-white shadow rounded-lg overflow-hidden">
+    <div class="p-4 border-b flex justify-between items-center">
+        <h2 class="text-xl font-bold text-gray-800">Danh sách đơn hàng (@Model.Count)</h2>
+
+        <div class="space-x-2 text-sm">
+            <span class="px-2 py-1 bg-yellow-100 text-yellow-800 rounded">Chờ xác nhận: @Model.Count(n => n.TrangThai == "Chờ xác nhận")</span>
+            <span class="px-2 py-1 bg-blue-100 text-blue-800 rounded">Đang giao: @Model.Count(n => n.TrangThai == "Đang giao hàng")</span>
+        </div>
+    </div>
+
+    <table class="min-w-full leading-normal">
+        <thead>
+            <tr class="bg-gray-100 text-gray-800 uppercase text-sm">
+                <th class="px-5 py-3 border-b text-center">Mã ĐH</th>
+                <th class="px-5 py-3 border-b text-left">Khách hàng</th>
+                <th class="px-5 py-3 border-b text-center">Ngày đặt</th>
+                <th class="px-5 py-3 border-b text-right">Tổng tiền</th>
+                <th class="px-5 py-3 border-b text-center">Trạng thái</th>
+                <th class="px-5 py-3 border-b text-center">Thao tác</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var item in Model)
+            {
+                <tr class="hover:bg-gray-50 transition duration-150">
+                    <td class="px-5 py-4 border-b text-center font-bold text-gray-600">#@item.MaDH</td>
+
+                    <td class="px-5 py-4 border-b text-sm">
+                        <div class="font-bold text-gray-900">@item.KhachHang.HoTen</div>
+                        <div class="text-xs text-gray-500">@item.KhachHang.SDT</div>
+                    </td>
+
+                    <td class="px-5 py-4 border-b text-center text-sm text-gray-600">
+                        @String.Format("{0:dd/MM/yyyy HH:mm}", item.NgayDat)
+                    </td>
+
+                    <td class="px-5 py-4 border-b text-right text-sm font-bold text-red-600">
+                        @String.Format("{0:0,0} đ", item.TongTien)
+                    </td>
+
+                    <td class="px-5 py-4 border-b text-center text-sm">
+                        @if (item.TrangThai == "Chờ xác nhận")
+                        {
+                            <span class="px-3 py-1 font-semibold text-yellow-900 leading-tight bg-yellow-100 rounded-full">
+                                ⏳ Chờ duyệt
+                            </span>
+                        }
+                        else if (item.TrangThai == "Đang giao hàng")
+                        {
+                            <span class="px-3 py-1 font-semibold text-blue-900 leading-tight bg-blue-100 rounded-full">
+                                🚚 Đang giao
+                            </span>
+                        }
+                        else
+                        {
+                            <span class="px-3 py-1 font-semibold text-green-900 leading-tight bg-green-100 rounded-full">
+                                ✅ Hoàn tất
+                            </span>
+                        }
+                    </td>
+
+                    <td class="px-5 py-4 border-b text-center text-sm space-x-3">
+
+                        <!-- Xem chi tiết -->
+                        <a href="@Url.Action("ChiTiet", "QuanLyDonHang", new { id = item.MaDH })"
+                           class="text-blue-600 hover:text-blue-900 font-bold"
+                           title="Xem chi tiết">
+                            <i class="fas fa-eye"></i> Xem
+                        </a>
+
+                        <!-- In hóa đơn -->
+                        <a href="@Url.Action("InHoaDon", "QuanLyDonHang", new { id = item.MaDH })"
+                           target="_blank"
+                           class="text-purple-600 hover:text-purple-900 font-bold"
+                           title="In hóa đơn">
+                            <i class="fas fa-print"></i> In
+                        </a>
+
+                        @if (item.TrangThai == "Chờ xác nhận")
+                        {
+                            <!-- Ngăn cách -->
+                            <span class="text-gray-300">|</span>
+
+                            <!-- Duyệt đơn -->
+                            <a href="@Url.Action("DuyetDon", "QuanLyDonHang", new { id = item.MaDH })"
+                               onclick="return confirm('Xác nhận giao đơn hàng này?')"
+                               class="text-green-600 hover:text-green-900 font-bold"
+                               title="Duyệt đơn">
+                                <i class="fas fa-check"></i> Duyệt
+                            </a>
+                        }
+                    </td>
+
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>

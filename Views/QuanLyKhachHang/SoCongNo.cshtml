@@ -1,0 +1,82 @@
+﻿@model List<nguyenhoangvu.Sieuthi.Models.LichSuCongNo>
+@{
+    ViewBag.Title = "Sổ nợ của tôi";
+    Layout = "~/Views/Shared/_LayoutHvu.cshtml";
+}
+
+<div class="bg-gray-50 py-10">
+    <div class="container mx-auto px-4 max-w-4xl">
+
+        <h2 class="text-2xl font-bold text-gray-800 mb-6 border-l-4 border-blue-500 pl-3">Sổ công nợ</h2>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-8">
+            <div class="bg-white p-6 rounded-xl shadow-lg border-t-4 border-red-500">
+                <p class="text-gray-500 text-sm font-bold uppercase">Số tiền bạn đang nợ</p>
+                <p class="text-4xl font-extrabold text-red-600 my-2">
+                    @String.Format("{0:0,0}", ViewBag.TongNo ?? 0) đ
+                </p>
+                <p class="text-xs text-gray-400">Vui lòng thanh toán đúng hạn để duy trì hạn mức.</p>
+            </div>
+
+            <div class="bg-white p-6 rounded-xl shadow border-t-4 border-blue-500">
+                <p class="text-gray-500 text-sm font-bold uppercase">Hạn mức tín dụng</p>
+                <div class="flex items-end justify-between">
+                    <p class="text-2xl font-bold text-blue-600 my-2">
+                        @String.Format("{0:0,0}", ViewBag.HanMuc ?? 0) đ
+                    </p>
+
+                    @{
+                        decimal no = ViewBag.TongNo ?? 0;
+                        decimal hanmuc = ViewBag.HanMuc ?? 1; // Tránh chia cho 0
+                        decimal phanTram = (no / hanmuc) * 100;
+                    }
+                    <span class="text-xs font-bold bg-gray-100 px-2 py-1 rounded">Đã dùng: @Math.Round(phanTram)%</span>
+                </div>
+
+                <div class="w-full bg-gray-200 rounded-full h-2.5 mt-2">
+                    <div class="bg-blue-600 h-2.5 rounded-full" style="width: @Math.Round(phanTram)%"></div>
+                </div>
+            </div>
+        </div>
+
+        <div class="bg-white rounded-xl shadow overflow-hidden">
+            <div class="px-6 py-4 border-b bg-gray-50 font-bold text-gray-700">Lịch sử giao dịch</div>
+            <table class="w-full text-left">
+                <thead>
+                    <tr class="bg-white text-gray-500 text-xs uppercase border-b">
+                        <th class="px-6 py-3">Ngày giờ</th>
+                        <th class="px-6 py-3">Nội dung</th>
+                        <th class="px-6 py-3 text-right">Số tiền</th>
+                    </tr>
+                </thead>
+                <tbody class="divide-y divide-gray-100">
+                    @foreach (var item in Model)
+                    {
+                        <tr class="hover:bg-gray-50">
+                            <td class="px-6 py-4 text-sm text-gray-600">
+                                @String.Format("{0:dd/MM/yyyy HH:mm}", item.NgayGiaoDich)
+                            </td>
+                            <td class="px-6 py-4 font-medium text-gray-800">
+                                @item.NoiDung
+                            </td>
+                            <td class="px-6 py-4 text-right font-bold">
+                                @if (item.SoTien > 0)
+                                {
+                                    <span class="text-red-600">+ @String.Format("{0:0,0}", item.SoTien)</span>
+                                }
+                                else
+                                {
+                                    <span class="text-green-600">@String.Format("{0:0,0}", item.SoTien)</span>
+                                }
+                            </td>
+                        </tr>
+                    }
+                    @if (Model.Count == 0)
+                    {
+                        <tr><td colspan="3" class="p-6 text-center text-gray-400">Chưa có giao dịch nào</td></tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>

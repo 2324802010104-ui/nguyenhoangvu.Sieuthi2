@@ -1,0 +1,42 @@
+﻿@model List<nguyenhoangvu.Sieuthi.Models.YeuThich>
+
+@{
+    ViewBag.Title = "Sản phẩm yêu thích";
+    Layout = "~/Views/Shared/_LayoutHvu.cshtml";
+}
+
+<div class="container mx-auto px-4 py-10">
+    <div class="flex items-center mb-8 border-b pb-4">
+        <h2 class="text-2xl font-bold text-gray-800">❤️ Sản phẩm yêu thích của tôi</h2>
+    </div>
+
+    @if (Model.Count == 0)
+    {
+        <p class="text-gray-500">Bạn chưa yêu thích sản phẩm nào.</p>
+    }
+    else
+    {
+        <div class="grid grid-cols-1 md:grid-cols-4 gap-6">
+            @foreach (var item in Model)
+            {
+                // item.SanPham là do Entity Framework tự liên kết bảng
+                var sp = item.SanPham;
+
+                <div class="bg-white rounded-lg shadow border p-4 relative">
+                    <a href="@Url.Action("ThemYeuThich", "KhachHang", new { maSP = sp.MaSP })" class="absolute top-2 right-2 text-red-500 hover:bg-red-50 p-1 rounded-full" title="Bỏ thích">
+                        <i class="fas fa-times"></i>
+                    </a>
+
+                    <img src="@sp.HinhAnh" class="w-full h-40 object-cover rounded-md mb-4">
+
+                    <h3 class="font-bold text-gray-800 truncate">@sp.TenSP</h3>
+                    <p class="text-red-600 font-bold">@string.Format("{0:N0} đ", sp.GiaBan)</p>
+
+                    <a href="@Url.Action("ChiTiet", "SieuThi", new { id = sp.MaSP })" class="block mt-3 text-center bg-orange-100 text-orange-600 py-2 rounded hover:bg-orange-600 hover:text-white transition">
+                        Xem chi tiết
+                    </a>
+                </div>
+            }
+        </div>
+    }
+</div>

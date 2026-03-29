@@ -1,0 +1,104 @@
+﻿@model List<nguyenhoangvu.Sieuthi.Models.SanPham>
+
+@{
+    ViewBag.Title = "Sản phẩm bán chạy nhất";
+    Layout = "~/Views/Shared/_LayoutHvu.cshtml";
+}
+
+<div class="relative bg-gradient-to-r from-orange-600 to-red-600 text-white overflow-hidden mb-10 rounded-b-3xl shadow-xl">
+    <div class="absolute top-0 left-0 w-64 h-64 bg-white opacity-10 rounded-full -translate-x-1/2 -translate-y-1/2 blur-3xl"></div>
+    <div class="absolute bottom-0 right-0 w-96 h-96 bg-yellow-400 opacity-20 rounded-full translate-x-1/3 translate-y-1/3 blur-3xl"></div>
+
+    <div class="container mx-auto px-6 py-16 relative z-10 text-center">
+        <h2 class="text-5xl font-extrabold tracking-tight mb-4 drop-shadow-md">
+            🔥 TOP SELLING
+        </h2>
+        <p class="text-xl opacity-90 font-light max-w-2xl mx-auto">
+            Khám phá những sản phẩm "tinh hoa" được săn đón nhiều nhất tại Emarket tuần qua.
+        </p>
+    </div>
+</div>
+
+<div class="container mx-auto px-4 pb-16">
+
+    @if (Model != null && Model.Count > 0)
+    {
+        <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-8">
+            @{ int rank = 1; }
+            @foreach (var item in Model)
+            {
+                <div class="group relative bg-white rounded-2xl border border-gray-100 shadow-sm hover:shadow-2xl transition-all duration-300 transform hover:-translate-y-2 overflow-hidden">
+
+                    @if (rank == 1)
+                    {
+                        <div class="absolute top-0 left-0 bg-yellow-400 text-white text-xs font-bold px-3 py-1 rounded-br-lg z-20 shadow-md">
+                            👑 TOP 1
+                        </div>
+                    }
+                    else if (rank == 2)
+                    {
+                        <div class="absolute top-0 left-0 bg-gray-400 text-white text-xs font-bold px-3 py-1 rounded-br-lg z-20 shadow-md">
+                            🥈 TOP 2
+                        </div>
+                    }
+                    else if (rank == 3)
+                    {
+                        <div class="absolute top-0 left-0 bg-orange-700 text-white text-xs font-bold px-3 py-1 rounded-br-lg z-20 shadow-md">
+                            🥉 TOP 3
+                        </div>
+                    }
+
+                    <div class="relative h-60 overflow-hidden bg-gray-50 flex items-center justify-center p-4">
+                        <img src="@item.HinhAnh" alt="@item.TenSP"
+                             class="object-contain h-full w-full transform group-hover:scale-110 transition duration-500 ease-in-out"
+                             onerror="this.src='https://via.placeholder.com/300'" />
+
+                        <div class="absolute inset-0 bg-black bg-opacity-10 opacity-0 group-hover:opacity-100 transition duration-300 flex items-center justify-center">
+                            <a href="@Url.Action("ChiTiet", "SieuThi", new { id = item.MaSP })"
+                               class="bg-white text-gray-800 px-6 py-2 rounded-full font-bold shadow-lg hover:bg-orange-500 hover:text-white transition transform scale-90 group-hover:scale-100">
+                                Xem chi tiết
+                            </a>
+                        </div>
+                    </div>
+
+                    <div class="p-5">
+                        <div class="text-xs text-gray-400 uppercase tracking-wide mb-1">Đã bán: @(100 - rank * 2)+</div>
+
+                        <h3 class="font-bold text-lg text-gray-800 truncate mb-2 group-hover:text-orange-600 transition">
+                            <a href="@Url.Action("ChiTiet", "SieuThi", new { id = item.MaSP })">
+                                @item.TenSP
+                            </a>
+                        </h3>
+
+                        <div class="flex justify-between items-end mt-4">
+                            <div>
+                                <span class="block text-xs text-gray-400 line-through">@String.Format("{0:0,0}", item.GiaBan * 1.2m) đ</span>
+                                <span class="text-2xl font-bold text-red-600">@String.Format("{0:0,0}", item.GiaBan) đ</span>
+                            </div>
+
+                            <a href="@Url.Action("ThemGioHang", "GioHang", new { iMaSP = item.MaSP, strURL = Request.Url.ToString() })"
+                               class="bg-orange-100 text-orange-600 p-3 rounded-xl hover:bg-orange-600 hover:text-white transition shadow-sm">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" style="width: 24px; height: 27px;" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z" />
+                                </svg>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+                rank++; // Tăng hạng lên sau mỗi vòng lặp
+            }
+        </div>
+    }
+    else
+    {
+        <div class="text-center py-20">
+            <p class="text-gray-500 text-xl">Dữ liệu đang được cập nhật...</p>
+        </div>
+    }
+</div>
+
+<style>
+    body {
+        background-color: #f8fafc;
+    }
+</style>

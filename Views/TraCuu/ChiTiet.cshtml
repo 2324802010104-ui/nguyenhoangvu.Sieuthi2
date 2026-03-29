@@ -1,0 +1,51 @@
+﻿@model nguyenhoangvu.Sieuthi.Models.SanPham
+@{
+    ViewBag.Title = "Chi tiết sản phẩm";
+    Layout = "~/Views/Shared/_LayoutHvu.cshtml";
+}
+
+<div class="max-w-4xl mx-auto my-10 bg-white shadow-xl rounded-2xl p-8">
+    <div class="flex flex-col md:flex-row gap-6">
+        <!-- Ảnh sản phẩm -->
+        <div class="md:w-1/2 flex justify-center items-center bg-gray-100 rounded-lg p-4">
+            <img src="@Url.Content(Model.HinhAnh ?? "~/Images/placeholder.png")"
+                 alt="@Model.TenSP"
+                 class="max-h-96 object-contain"
+                 onerror="this.src='https://via.placeholder.com/400?text=Khong+Anh'" />
+        </div>
+
+        <!-- Thông tin sản phẩm -->
+        <div class="md:w-1/2 flex flex-col justify-between">
+            <div>
+                <h1 class="text-3xl font-bold text-gray-800 mb-4">@Model.TenSP</h1>
+                <p class="text-2xl font-extrabold text-red-600 mb-2">@String.Format("{0:0,0}", Model.GiaBan) đ</p>
+                <p class="text-gray-600 mb-2">Tồn kho: <span class="font-bold">@Model.SoLuongTon</span></p>
+                <p class="text-gray-600 mb-2">Danh mục: <span class="font-bold">@Model.DanhMuc.TenDM</span></p>
+                <p class="text-gray-500 mt-4">@Model.MoTa</p>
+            </div>
+
+            <div class="mt-6 flex gap-4">
+                <a href="@Url.Action("Index", "TraCuu")"
+                   class="px-6 py-2 rounded bg-gray-200 text-gray-800 font-bold hover:bg-gray-300">
+                    ← Quay lại
+                </a>
+
+                @if (Session["TaiKhoan"] == null)
+                {
+                    <a href="@Url.Action("DangNhap", "KhachHang")"
+                       class="px-6 py-2 rounded bg-blue-600 text-white font-bold hover:bg-blue-700">
+                        Thêm vào giỏ
+                    </a>
+                }
+                else
+                {
+                    <form action="@Url.Action("ThemGioHang", "GioHang", new { iMaSP = Model.MaSP, strURL = Request.RawUrl })" method="post">
+                        <button type="submit" class="px-6 py-2 rounded bg-blue-600 text-white font-bold hover:bg-blue-700">
+                            Thêm vào giỏ
+                        </button>
+                    </form>
+                }
+            </div>
+        </div>
+    </div>
+</div>

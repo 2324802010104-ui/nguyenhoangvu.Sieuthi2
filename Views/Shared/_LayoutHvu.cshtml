@@ -1,0 +1,137 @@
+﻿<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>@ViewBag.Title - Emarket</title>
+
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" />
+    <link href="~/Content/Site.css" rel="stylesheet" />
+</head>
+
+<body class="bg-gray-100 flex flex-col min-h-screen">
+
+    <div class="topbar bg-orange-600 text-white text-sm px-6 py-2 flex justify-between items-center">
+
+        <div class="top-left flex space-x-4 items-center">
+            @using nguyenhoangvu.Sieuthi.Models
+            @{
+                var user = Session["TaiKhoan"] as KhachHang;
+            }
+
+            @if (user != null)
+            {
+                <div class="flex items-center gap-3">
+
+                    <a href="@Url.Action("CaNhan", "KhachHang")" class="font-bold hover:text-orange-200 flex items-center gap-1 transition">
+                        <i class="fas fa-user-circle text-lg"></i>
+                        Xin chào, @user.HoTen
+                    </a>
+                    <a href="@Url.Action("SoCongNo", "KhachHang")" class="text-xs font-bold text-blue-600 bg-blue-50 hover:bg-white px-3 py-1 rounded-full border border-blue-200 flex items-center transition">
+                        <i class="fas fa-wallet mr-1"></i> Sổ nợ
+                    </a>
+
+                    @if (user.LoaiThanhVien == "VIP")
+                    {
+                        <span class="bg-yellow-400 text-yellow-900 text-xs font-bold px-2 py-0.5 rounded border border-yellow-500 shadow-sm animate-pulse cursor-help" title="Khách hàng VIP">
+                            👑 VIP
+                        </span>
+                    }
+                    else
+                    {
+                        <span class="bg-gray-200 text-gray-600 text-xs font-bold px-2 py-0.5 rounded cursor-help" title="Thành viên thường">
+                            Thành viên
+                        </span>
+                    }
+
+                    <span class="text-xs text-orange-100" title="Điểm tích lũy hiện có">
+                        (💎 @(user.DiemTichLuy ?? 0) điểm)
+                    </span>
+                </div>
+
+                <span class="opacity-50">|</span>
+
+                <a href="@Url.Action("DangXuat", "KhachHang")" class="hover:text-red-200 transition flex items-center gap-1">
+                    <i class="fas fa-sign-out-alt"></i> Đăng xuất
+                </a>
+            }
+            else
+            {
+                <a href="@Url.Action("DangNhap", "KhachHang")" class="hover:underline font-bold"><i class="fas fa-sign-in-alt mr-1"></i> Đăng nhập</a>
+                <span>|</span>
+                <a href="@Url.Action("DangKy", "KhachHang")" class="hover:underline">Đăng ký</a>
+            }
+        </div>
+
+        <div class="top-right flex space-x-6">
+            <span><i class="fas fa-headset mr-1"></i> Hotline: <strong>0969261252</strong></span>
+
+            <a href="@Url.Action("GioHang", "GioHang")" class="flex items-center hover:text-orange-200 font-bold transition">
+                <span class="mr-1"><i class="fas fa-shopping-cart"></i> Giỏ hàng</span>
+                @{
+                    var gioHang = Session["GioHang"] as List<GioHang>;
+                    if (gioHang != null && gioHang.Count > 0)
+                    {
+                        <span class="bg-white text-orange-600 rounded-full px-2 text-xs font-bold shadow-sm">@gioHang.Sum(n => n.iSoLuong)</span>
+                    }
+                    else
+                    {
+                        <span class="opacity-70 font-normal">(0)</span>
+                    }
+                }
+            </a>
+        </div>
+    </div>
+
+    <header class="bg-orange-500 text-white p-4 shadow-md sticky top-0 z-50">
+        <div class="container mx-auto flex justify-between items-center">
+            <a href="@Url.Action("Index", "SieuThi")" class="text-3xl font-extrabold tracking-tight hover:text-orange-100 transition flex items-center gap-2">
+                <i class="fas fa-shopping-basket"></i> EMARKET
+            </a>
+
+            <nav>
+                <ul class="flex space-x-6 text-lg font-medium">
+                    <li><a href="@Url.Action("Index", "SieuThi")" class="hover:text-orange-200 transition">Trang chủ</a></li>
+                    <li><a href="@Url.Action("GioiThieu", "SieuThi")" class="hover:text-orange-200 transition">Giới thiệu</a></li>
+                    <li><a href="@Url.Action("BanChay", "SieuThi")" class="hover:text-orange-200 transition">Bán chạy</a></li>
+                    <li><a href="@Url.Action("KhuyenMai", "SieuThi")" class="hover:text-orange-200 transition">Khuyến mãi</a></li>
+                    <li><a href="@Url.Action("TinTuc", "SieuThi")" class="hover:text-orange-200 transition">Tin tức</a></li>
+                    <li><a href="@Url.Action("LienHe", "SieuThi")" class="hover:text-orange-200 transition">Liên hệ</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <main class="container mx-auto mt-6 p-4 flex-grow">
+        @RenderBody()
+    </main>
+
+    <footer class="bg-gray-800 text-white p-8 mt-12">
+        <div class="container mx-auto grid grid-cols-1 md:grid-cols-3 gap-8 text-sm">
+            <div class="text-center md:text-left">
+                <h2 class="text-xl font-bold mb-4 text-orange-500">EMARKET</h2>
+                <p class="text-gray-400">Hệ thống siêu thị thực phẩm sạch hàng đầu Bình Dương. Cam kết chất lượng, an toàn vệ sinh thực phẩm.</p>
+            </div>
+            <div class="text-center">
+                <h2 class="text-lg font-bold mb-4">Liên kết nhanh</h2>
+                <ul class="space-y-2 text-gray-400">
+                    <li><a href="#" class="hover:text-orange-400">Về chúng tôi</a></li>
+                    <li><a href="#" class="hover:text-orange-400">Chính sách đổi trả</a></li>
+                    <li><a href="#" class="hover:text-orange-400">Điều khoản sử dụng</a></li>
+                </ul>
+            </div>
+            <div class="text-center md:text-right">
+                <h2 class="text-lg font-bold mb-4">Liên hệ</h2>
+                <p class="text-gray-400 mb-2"><i class="fas fa-map-marker-alt mr-2"></i> Bình Dương, Việt Nam</p>
+                <p class="text-gray-400 mb-2"><i class="fas fa-phone mr-2"></i> 0969 261 252</p>
+                <p class="text-gray-400"><i class="fas fa-envelope mr-2"></i> hotro@emarket.com</p>
+            </div>
+        </div>
+        <div class="border-t border-gray-700 mt-8 pt-4 text-center text-gray-500 text-xs">
+            © 2025 Emarket - All rights reserved.
+        </div>
+    </footer>
+
+</body>
+</html>

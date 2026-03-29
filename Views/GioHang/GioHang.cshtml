@@ -1,0 +1,290 @@
+﻿@using nguyenhoangvu.Sieuthi.Models
+@model List<GioHang>
+
+@{
+    ViewBag.Title = "Giỏ hàng của bạn";
+    Layout = "~/Views/Shared/_LayoutHvu.cshtml";
+
+    // Giả lập mức Freeship là 5.000.000đ để làm thanh tiến trình
+    double mucFreeship = 5000000;
+    double tongTienHienTai = (ViewBag.TongTienGoc ?? ViewBag.TongTien) ?? 0;
+    double phanTramFreeship = (tongTienHienTai / mucFreeship) * 100;
+    if (phanTramFreeship > 100) { phanTramFreeship = 100; }
+    double canMuaThem = mucFreeship - tongTienHienTai;
+}
+
+<div class="bg-white border-b sticky top-0 z-30 shadow-sm">
+    <div class="container mx-auto px-4 py-4">
+        <div class="flex flex-col md:flex-row items-center justify-between gap-4">
+            <h2 class="text-2xl font-bold text-gray-800 flex items-center gap-2">
+                <span class="bg-orange-100 text-orange-600 p-2 rounded-lg">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z" />
+                    </svg>
+                </span>
+                Giỏ hàng
+            </h2>
+
+            <div class="flex items-center space-x-2 text-sm font-medium">
+                <div class="flex items-center text-orange-600">
+                    <span class="w-6 h-6 rounded-full bg-orange-600 text-white flex items-center justify-center text-xs mr-2">1</span>
+                    Giỏ hàng
+                </div>
+                <div class="w-12 h-0.5 bg-gray-200"></div>
+                <div class="flex items-center text-gray-400">
+                    <span class="w-6 h-6 rounded-full bg-gray-200 text-gray-500 flex items-center justify-center text-xs mr-2">2</span>
+                    Thanh toán
+                </div>
+                <div class="w-12 h-0.5 bg-gray-200"></div>
+                <div class="flex items-center text-gray-400">
+                    <span class="w-6 h-6 rounded-full bg-gray-200 text-gray-500 flex items-center justify-center text-xs mr-2">3</span>
+                    Hoàn tất
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="bg-gray-50 min-h-screen py-8">
+    <div class="container mx-auto px-4">
+
+        @* ALERT MESSAGES *@
+        @if (TempData["ThongBao"] != null)
+        {
+            <div class="flex items-center p-4 mb-4 text-sm text-green-800 border border-green-300 rounded-lg bg-green-50 shadow-sm" role="alert">
+                <svg class="flex-shrink-0 inline w-4 h-4 mr-3" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" fill="currentColor" viewBox="0 0 20 20"><path d="M10 .5a9.5 9.5 0 1 0 9.5 9.5A9.51 9.51 0 0 0 10 .5ZM9.5 4a1.5 1.5 0 1 1 0 3 1.5 1.5 0 0 1 0-3ZM12 15H8a1 1 0 0 1 0-2h1v-3H8a1 1 0 0 1 0-2h2a1 1 0 0 1 1 1v4h1a1 1 0 0 1 0 2Z" /></svg>
+                <span class="sr-only">Success</span>
+                <div><span class="font-medium">Thành công!</span> @TempData["ThongBao"]</div>
+            </div>
+        }
+        @if (TempData["Loi"] != null)
+        {
+            <div class="flex items-center p-4 mb-4 text-sm text-red-800 border border-red-300 rounded-lg bg-red-50 shadow-sm" role="alert">
+                <svg class="flex-shrink-0 inline w-4 h-4 mr-3" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" fill="currentColor" viewBox="0 0 20 20"><path d="M10 .5a9.5 9.5 0 1 0 9.5 9.5A9.51 9.51 0 0 0 10 .5ZM9.5 4a1.5 1.5 0 1 1 0 3 1.5 1.5 0 0 1 0-3ZM12 15H8a1 1 0 0 1 0-2h1v-3H8a1 1 0 0 1 0-2h2a1 1 0 0 1 1 1v4h1a1 1 0 0 1 0 2Z" /></svg>
+                <span class="sr-only">Error</span>
+                <div><span class="font-medium">Lỗi!</span> @TempData["Loi"]</div>
+            </div>
+        }
+
+        @if (Model == null || Model.Count == 0)
+        {
+            <div class="flex flex-col items-center justify-center py-20 bg-white rounded-2xl shadow-sm border border-gray-100">
+                <img src="https://cdn-icons-png.flaticon.com/512/11329/11329060.png" class="w-40 h-40 opacity-80 mb-6 drop-shadow-lg" alt="Empty Cart" />
+                <h3 class="text-2xl font-bold text-gray-800 mb-2">Giỏ hàng đang trống</h3>
+                <p class="text-gray-500 mb-8 text-center max-w-md">Có vẻ như bạn chưa chọn được món nào. Hãy dạo qua siêu thị để lấp đầy chiếc bụng đói nhé!</p>
+                <a href="@Url.Action("Index", "SieuThi")" class="group relative inline-flex items-center justify-start overflow-hidden rounded-full bg-orange-600 px-8 py-3 font-medium transition-all hover:bg-white hover:text-orange-600 hover:ring-2 hover:ring-orange-600">
+                    <span class="absolute right-0 top-0 -mt-4 -mr-2 h-24 w-8 rotate-45 transform bg-white opacity-10 transition-all duration-1000 group-hover:-translate-x-40"></span>
+                    <span class="relative text-white group-hover:text-orange-600 font-bold">TIẾP TỤC MUA SẮM</span>
+                </a>
+            </div>
+        }
+        else
+        {
+            <div class="flex flex-col xl:flex-row gap-8">
+
+                <div class="w-full xl:w-3/4">
+
+                    <div class="bg-white p-4 rounded-xl shadow-sm border border-gray-100 mb-4">
+                        <div class="flex justify-between text-sm mb-2">
+                            @if (canMuaThem > 0)
+                            {
+                                <span class="text-gray-600">Mua thêm <b class="text-orange-600">@String.Format("{0:0,0}", canMuaThem)đ</b> để được <b>Miễn phí vận chuyển</b></span>
+                            }
+                            else
+                            {
+                                <span class="text-green-600 font-bold flex items-center"><svg class="w-4 h-4 mr-1" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg> Bạn đã được Miễn phí vận chuyển!</span>
+                            }
+                            <span class="text-gray-400 text-xs">Mục tiêu: @String.Format("{0:0,0}", mucFreeship)đ</span>
+                        </div>
+                        <div class="w-full bg-gray-100 rounded-full h-2.5">
+                            <div class="bg-gradient-to-r from-yellow-400 to-orange-600 h-2.5 rounded-full transition-all duration-1000 ease-out" style="width: @phanTramFreeship%"></div>
+                        </div>
+                    </div>
+
+                    <div class="bg-white rounded-2xl shadow-lg border border-gray-100 overflow-hidden">
+                        <div class="overflow-x-auto">
+                            <table class="w-full text-left border-collapse">
+                                <thead>
+                                    <tr class="bg-gray-50 text-gray-500 text-xs uppercase tracking-wider border-b border-gray-100">
+                                        <th class="p-5 font-semibold w-1/2">Sản phẩm</th>
+                                        <th class="p-5 font-semibold text-center">Đơn giá</th>
+                                        <th class="p-5 font-semibold text-center">Số lượng</th>
+                                        <th class="p-5 font-semibold text-right">Tổng</th>
+                                        <th class="p-5 text-center w-10"></th>
+                                    </tr>
+                                </thead>
+                                <tbody class="divide-y divide-gray-50">
+                                    @foreach (var item in Model)
+                                    {
+                                        <tr class="group hover:bg-blue-50/30 transition duration-200">
+                                            <td class="p-5">
+                                                <div class="flex items-start gap-4">
+                                                    <div class="w-20 h-20 rounded-xl overflow-hidden border border-gray-200 shadow-sm flex-shrink-0 relative group-hover:scale-105 transition-transform duration-300">
+                                                        <img src="@Url.Content("~/HinhAnh/SanPham/" + item.sAnh)" alt="@item.sTenSP" class="w-full h-full object-cover" onerror="this.src='https://via.placeholder.com/150'" />
+                                                    </div>
+                                                    <div>
+                                                        <div class="text-xs text-gray-400 mb-1">Mã SP: #@item.iMaSP</div>
+                                                        <h4 class="font-bold text-gray-800 text-sm md:text-base line-clamp-2 leading-snug hover:text-orange-600 transition cursor-pointer">
+                                                            <a href="@Url.Action("ChiTiet", "SieuThi", new { id = item.iMaSP })">@item.sTenSP</a>
+                                                        </h4>
+                                                        <div class="mt-2 text-xs text-green-600 bg-green-50 px-2 py-1 rounded inline-block">Còn hàng</div>
+                                                    </div>
+                                                </div>
+                                            </td>
+
+                                            <td class="p-5 text-center">
+                                                <span class="text-gray-600 font-medium text-sm">@String.Format("{0:0,0}", item.dDonGia)đ</span>
+                                            </td>
+
+                                            <td class="p-5">
+                                                @using (Html.BeginForm("CapNhatGioHang", "GioHang", new { iMaSP = item.iMaSP }, FormMethod.Post, new { @class = "flex justify-center" }))
+                                                {
+                                                    <div class="flex items-center border border-gray-200 rounded-lg bg-white shadow-sm h-10">
+                                                        <input type="number" min="1" name="txtSoLuong" value="@item.iSoLuong"
+                                                               class="w-16 h-full text-center text-gray-700 font-semibold text-sm outline-none focus:bg-gray-50 border-none rounded-l-lg appearance-none m-0" />
+
+                                                        <button type="submit" class="h-full px-3 text-gray-400 hover:text-orange-600 hover:bg-orange-50 border-l border-gray-100 transition rounded-r-lg" title="Cập nhật">
+                                                            <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
+                                                            </svg>
+                                                        </button>
+                                                    </div>
+                                                }
+                                            </td>
+
+                                            <td class="p-5 text-right">
+                                                <span class="font-bold text-orange-600 text-base">@String.Format("{0:0,0}", item.dThanhTien)đ</span>
+                                            </td>
+
+                                            <td class="p-5 text-center">
+                                                <a href="@Url.Action("XoaGioHang", "GioHang", new { iMaSP = item.iMaSP })"
+                                                   onclick="return confirm('Bạn chắc chắn muốn bỏ sản phẩm này?');"
+                                                   class="w-8 h-8 flex items-center justify-center rounded-full text-gray-400 hover:text-red-500 hover:bg-red-50 transition" title="Xóa">
+                                                    <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" />
+                                                    </svg>
+                                                </a>
+                                            </td>
+                                        </tr>
+                                    }
+                                </tbody>
+                            </table>
+                        </div>
+
+                        <div class="p-5 bg-gray-50 flex justify-between items-center border-t border-gray-100">
+                            <a href="@Url.Action("Index", "SieuThi")" class="inline-flex items-center text-gray-600 hover:text-orange-600 font-medium text-sm transition group">
+                                <svg class="w-4 h-4 mr-2 transform group-hover:-translate-x-1 transition" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18"></path></svg>
+                                Tiếp tục mua sắm
+                            </a>
+
+                            <a href="@Url.Action("XoaTatCaGioHang", "GioHang")"
+                               onclick="return confirm('Xóa toàn bộ giỏ hàng?');"
+                               class="inline-flex items-center px-4 py-2 border border-red-200 text-red-600 text-sm font-medium rounded-lg hover:bg-red-50 transition">
+                                Xóa tất cả
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="w-full xl:w-1/4">
+                    <div class="sticky top-24 space-y-6">
+
+                        <div class="bg-white p-6 rounded-2xl shadow-lg border border-gray-100">
+                            <h3 class="text-sm font-bold text-gray-800 uppercase tracking-wide mb-4 flex items-center">
+                                <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 mr-2 text-orange-500" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 5v2m0 4v2m0 4v2M5 5a2 2 0 00-2 2v3a2 2 0 110 4v3a2 2 0 002 2h14a2 2 0 002-2v-3a2 2 0 110-4V7a2 2 0 00-2-2H5z" />
+                                </svg>
+                                Mã giảm giá
+                            </h3>
+                            @using (Html.BeginForm("NhapMaGiamGia", "GioHang", FormMethod.Post))
+                            {
+                                <div class="relative">
+                                    <input type="text" name="maCode" placeholder="Nhập mã ưu đãi"
+                                           class="w-full bg-gray-50 border border-gray-200 text-gray-800 text-sm rounded-lg focus:ring-orange-500 focus:border-orange-500 block p-2.5 uppercase pr-10">
+                                    <button type="submit" class="absolute right-1 top-1 bg-gray-800 text-white hover:bg-gray-900 font-medium rounded-md text-xs px-3 py-1.5 transition">
+                                        Áp dụng
+                                    </button>
+                                </div>
+                            }
+                        </div>
+
+                        @using (Html.BeginForm("DatHang", "GioHang", FormMethod.Post, new { id = "formThanhToan" }))
+                        {
+                            <div class="bg-white p-6 rounded-2xl shadow-xl border border-orange-100 relative overflow-hidden">
+                                <div class="absolute top-0 right-0 -mr-8 -mt-8 w-24 h-24 rounded-full bg-orange-50 z-0"></div>
+
+                                <h3 class="text-lg font-bold text-gray-800 mb-6 relative z-10">Đơn hàng</h3>
+
+                                <div class="space-y-3 relative z-10">
+                                    <div class="flex justify-between text-gray-600 text-sm">
+                                        <span>Tạm tính</span>
+                                        <span class="font-medium text-gray-800">@String.Format("{0:0,0}", ViewBag.TongTienGoc ?? ViewBag.TongTien) đ</span>
+                                    </div>
+                                    <div class="flex justify-between text-gray-600 text-sm">
+                                        <span>Giảm giá</span>
+                                        @if (ViewBag.TienGiam != null && ViewBag.TienGiam > 0)
+                                        {
+                                            <span class="font-bold text-green-600">- @String.Format("{0:0,0}", ViewBag.TienGiam) đ</span>
+                                        }
+                                        else
+                                        {
+                                            <span class="text-gray-400">0 đ</span>
+                                        }
+                                    </div>
+                                    <div class="flex justify-between text-gray-600 text-sm">
+                                        <span>VAT (8%)</span>
+                                        <span class="text-gray-400 text-xs italic">Đã bao gồm</span>
+                                    </div>
+                                    <div class="border-t border-dashed border-gray-200 my-4"></div>
+                                    <div class="flex justify-between items-center">
+                                        <span class="font-bold text-gray-800">Tổng cộng</span>
+                                        <span class="font-extrabold text-2xl text-red-600">
+                                            @String.Format("{0:0,0}", ViewBag.ThanhTien ?? ViewBag.TongTien) <span class="text-sm align-top">đ</span>
+                                        </span>
+                                    </div>
+                                </div>
+
+                                <div class="mt-8 mb-4 relative z-10">
+                                    <label class="block text-xs font-bold text-gray-400 uppercase tracking-wider mb-3">Phương thức thanh toán</label>
+
+                                    <div class="space-y-3">
+                                        <label class="relative flex items-center p-3 rounded-lg border border-gray-200 cursor-pointer hover:border-orange-500 hover:bg-orange-50 transition group">
+                                            <input type="radio" name="phuongThucTT" value="TienMat" checked class="h-4 w-4 text-orange-600 border-gray-300 focus:ring-orange-500">
+                                            <div class="ml-3 block">
+                                                <div class="text-sm font-bold text-gray-800 group-hover:text-orange-700">Thanh toán khi nhận hàng (COD)</div>
+                                                <div class="text-xs text-gray-500">Thanh toán bằng tiền mặt</div>
+                                            </div>
+                                        </label>
+
+                                        <label class="relative flex items-center p-3 rounded-lg border border-gray-200 cursor-pointer hover:border-orange-500 hover:bg-orange-50 transition group">
+                                            <input type="radio" name="phuongThucTT" value="GhiNo" class="h-4 w-4 text-orange-600 border-gray-300 focus:ring-orange-500">
+                                            <div class="ml-3 block">
+                                                <div class="text-sm font-bold text-gray-800 group-hover:text-orange-700">Ghi nợ (Trả sau)</div>
+                                                <div class="text-xs text-gray-500">Dành cho khách hàng thân thiết</div>
+                                            </div>
+                                        </label>
+                                    </div>
+                                </div>
+
+                                <button type="submit"
+                                        onclick="return confirm('Xác nhận đặt hàng?');"
+                                        class="w-full bg-gradient-to-r from-orange-600 to-red-600 hover:from-orange-700 hover:to-red-700 text-white font-bold py-4 rounded-xl shadow-lg shadow-orange-500/30 transform transition hover:-translate-y-0.5 active:translate-y-0 uppercase tracking-wide text-sm flex justify-center items-center gap-2 relative z-10">
+                                    <span>Thanh toán ngay</span>
+                                    <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3" />
+                                    </svg>
+                                </button>
+
+                                <div class="mt-4 flex justify-center items-center gap-4 opacity-50 grayscale hover:grayscale-0 transition duration-500">
+                                    <div class="h-6 w-10 bg-blue-800 rounded"></div>
+                                    <div class="h-6 w-10 bg-red-600 rounded"></div>
+                                    <div class="h-6 w-10 bg-blue-400 rounded"></div>
+                                </div>
+                            </div>
+                        }
+                    </div>
+                </div>
+            </div>
+        }
+    </div>
+</div>

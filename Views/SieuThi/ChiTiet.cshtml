@@ -1,0 +1,124 @@
+﻿@model nguyenhoangvu.Sieuthi.Models.SanPham
+
+@{
+    ViewBag.Title = Model.TenSP;
+    Layout = "~/Views/Shared/_LayoutHvu.cshtml";
+}
+
+<style>
+    .product-image:hover {
+        transform: scale(1.02);
+    }
+    /* Hiệu ứng trái tim đập khi hover */
+    .btn-heart:hover svg {
+        fill: #ef4444; /* Màu đỏ */
+        stroke: #ef4444;
+        transform: scale(1.1);
+    }
+</style>
+
+<div class="bg-gray-50 py-8">
+    <div class="container mx-auto px-4">
+
+        <div class="text-sm text-gray-500 mb-6 flex items-center">
+            <a href="@Url.Action("Index", "SieuThi")" class="hover:text-orange-600">Trang chủ</a>
+            <span class="mx-2">/</span>
+            <a href="#" class="hover:text-orange-600">Sản phẩm</a>
+            <span class="mx-2">/</span>
+            <span class="text-gray-800 font-bold">@Model.TenSP</span>
+        </div>
+
+        <div class="bg-white rounded-2xl shadow-lg overflow-hidden border border-gray-100">
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-0">
+
+                <div class="p-8 flex items-center justify-center bg-white border-b md:border-b-0 md:border-r border-gray-100">
+                    <div class="relative w-full max-w-md aspect-square overflow-hidden rounded-xl">
+                        <img src="@Model.HinhAnh" alt="@Model.TenSP"
+                             class="product-image object-contain w-full h-full transition duration-500"
+                             onerror="this.src='https://via.placeholder.com/500'" />
+
+                        <div class="absolute top-4 left-4 bg-red-600 text-white text-sm font-bold px-3 py-1 rounded-full shadow-md">
+                            -20%
+                        </div>
+                    </div>
+                </div>
+
+                <div class="p-8 md:p-10 flex flex-col justify-center">
+
+                    <h1 class="text-3xl md:text-4xl font-extrabold text-gray-800 mb-2 leading-tight">
+                        @Model.TenSP
+                    </h1>
+
+                    <div class="flex items-center mb-6">
+                        <div class="flex text-yellow-400">
+                            ★★★★★
+                        </div>
+                        <span class="text-gray-400 text-sm ml-2">(128 đánh giá)</span>
+                        <span class="text-gray-300 mx-2">|</span>
+                        <span class="text-green-600 text-sm font-bold">Còn hàng</span>
+                    </div>
+
+                    <div class="bg-gray-50 p-4 rounded-xl mb-8 border border-gray-100">
+                        <div class="flex items-end gap-3">
+                            <span class="text-4xl font-extrabold text-red-600">
+                                @String.Format("{0:0,0}", Model.GiaBan) ₫
+                            </span>
+                            <span class="text-lg text-gray-400 line-through mb-1">
+                                @String.Format("{0:0,0}", (Model.GiaBan ?? 0) * 1.2m) ₫
+                            </span>
+                        </div>
+                        <p class="text-orange-600 text-sm font-bold mt-1">🔥 Giá tốt nhất hôm nay!</p>
+                    </div>
+
+                    <div class="grid grid-cols-2 gap-4 mb-8">
+                        <div class="flex items-center text-sm text-gray-600">
+                            <span class="text-green-500 mr-2">✔</span> 100% Chính hãng
+                        </div>
+                        <div class="flex items-center text-sm text-gray-600">
+                            <span class="text-green-500 mr-2">✔</span> Đổi trả trong 7 ngày
+                        </div>
+                        <div class="flex items-center text-sm text-gray-600">
+                            <span class="text-green-500 mr-2">✔</span> Giao hàng 2H
+                        </div>
+                        <div class="flex items-center text-sm text-gray-600">
+                            <span class="text-green-500 mr-2">✔</span> Freeship đơn > 300k
+                        </div>
+                    </div>
+
+                    <div class="flex gap-4 mt-auto">
+                        <a href="@Url.Action("ThemGioHang", "GioHang", new { iMaSP = Model.MaSP, strURL = Request.Url.ToString() })"
+                           class="flex-1 bg-orange-600 text-white font-bold py-4 px-6 rounded-xl text-center shadow-lg hover:bg-orange-700 hover:shadow-orange-200 transition transform hover:-translate-y-1 flex items-center justify-center text-lg">
+                            <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 mr-2" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z" />
+                            </svg>
+                            THÊM VÀO GIỎ
+                        </a>
+
+                        <a href="@Url.Action("ThemYeuThich", "KhachHang", new { maSP = Model.MaSP })"
+                           class="btn-heart bg-gray-100 text-gray-500 p-4 rounded-xl hover:bg-red-50 hover:text-red-500 transition border border-transparent hover:border-red-200"
+                           title="Thêm vào yêu thích">
+                            <svg xmlns="http://www.w3.org/2000/svg" class="h-8 w-8 transition duration-300" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z" />
+                            </svg>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="mt-8 bg-white rounded-xl shadow-md p-8 border border-gray-100">
+            <h3 class="text-xl font-bold text-gray-800 mb-6 border-b pb-2">Mô tả sản phẩm</h3>
+            <div class="text-gray-600 leading-relaxed space-y-4">
+                @if (!string.IsNullOrEmpty(Model.MoTa))
+                {
+                    <p>@Html.Raw(Model.MoTa)</p> }
+                else
+                {
+                    <p>Đang cập nhật thông tin chi tiết cho sản phẩm <strong>@Model.TenSP</strong>.</p>
+                    <p>Sản phẩm cam kết chất lượng, nguồn gốc rõ ràng, đảm bảo vệ sinh an toàn thực phẩm.</p>
+                }
+            </div>
+        </div>
+
+    </div>
+</div>

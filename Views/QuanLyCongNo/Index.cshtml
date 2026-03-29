@@ -1,0 +1,96 @@
+﻿@model List<nguyenhoangvu.Sieuthi.Models.KhachHang>
+@{
+    ViewBag.Title = "Quản lý công nợ";
+    Layout = "~/Views/Shared/_LayoutAdmin.cshtml";
+}
+
+<div class="bg-white shadow rounded-lg p-6">
+
+    <div class="flex flex-col md:flex-row justify-between items-center mb-6 border-b pb-4">
+        <h2 class="text-2xl font-bold text-gray-800 border-l-4 border-red-500 pl-3">
+            Theo dõi công nợ
+        </h2>
+        <div class="bg-red-50 text-red-600 px-4 py-2 rounded-lg border border-red-200 font-bold shadow-sm mt-4 md:mt-0">
+            Tổng phải thu: @String.Format("{0:0,0}", ViewBag.TongNoPhaiThu) đ
+        </div>
+    </div>
+
+    <div class="overflow-x-auto">
+        <table class="min-w-full leading-normal">
+            <thead>
+                <tr class="bg-gray-100 text-gray-600 uppercase text-xs font-bold">
+                    <th class="px-5 py-3 text-left">Khách hàng</th>
+                    <th class="px-5 py-3 text-right">Hạn mức</th>
+                    <th class="px-5 py-3 text-right">Đang nợ</th>
+                    <th class="px-5 py-3 text-center">Trạng thái</th>
+                    <th class="px-5 py-3 text-center">Thu tiền / Tác vụ</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var item in Model)
+                {
+                    <tr class="border-b hover:bg-red-50 transition">
+                        <td class="px-5 py-4">
+                            <div class="font-bold text-gray-800">@item.HoTen</div>
+                            <div class="text-xs text-gray-500">SĐT: @item.SDT</div>
+                        </td>
+
+                        <td class="px-5 py-4 text-right text-gray-500">
+                            @String.Format("{0:0,0}", item.HanMucTinDung)
+                        </td>
+
+                        <td class="px-5 py-4 text-right">
+                            <span class="font-bold text-red-600 text-lg">
+                                @String.Format("{0:0,0}", item.CongNo)
+                            </span>
+                        </td>
+
+                        <td class="px-5 py-4 text-center">
+                            @if (item.CongNo >= item.HanMucTinDung)
+                            {
+                                <span class="bg-red-600 text-white text-xs font-bold px-2 py-1 rounded animate-pulse">
+                                    ⛔ QUÁ HẠN MỨC
+                                </span>
+                            }
+                            else if (item.CongNo >= item.HanMucTinDung * 0.8m)
+                            {
+                                <span class="bg-yellow-100 text-yellow-800 text-xs font-bold px-2 py-1 rounded">
+                                    ⚠️ CẢNH BÁO
+                                </span>
+                            }
+                            else
+                            {
+                                <span class="bg-green-100 text-green-800 text-xs font-bold px-2 py-1 rounded">
+                                    ✅ TỐT
+                                </span>
+                            }
+                        </td>
+
+                        <td class="px-5 py-4">
+                            <div class="flex flex-col items-end gap-2">
+                                @using (Html.BeginForm("ThuTien", "QuanLyCongNo", FormMethod.Post, new { @class = "flex gap-1" }))
+                                {
+                                    <input type="hidden" name="maKH" value="@item.MaKH" />
+                                    <input type="number" name="soTienTra" placeholder="Nhập tiền thu..." required
+                                           class="border border-gray-300 rounded px-2 py-1 text-sm w-32 focus:outline-none focus:border-blue-500" />
+                                    <button type="submit" class="bg-green-600 text-white px-3 py-1 rounded text-sm font-bold hover:bg-green-700 shadow">
+                                        Thu
+                                    </button>
+                                }
+                                <a href="@Url.Action("LichSu", new { id = item.MaKH })" class="text-xs text-blue-500 hover:underline font-medium">
+                                    <i class="fas fa-history"></i> Xem lịch sử chi tiết
+                                </a>
+                            </div>
+                        </td>
+                    </tr>
+                }
+                @if (Model.Count == 0)
+                {
+                    <tr>
+                        <td colspan="5" class="text-center py-10 text-gray-400">Tuyệt vời! Hiện không có khách hàng nào nợ tiền.</td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+</div>

@@ -1,0 +1,39 @@
+﻿@model List<nguyenhoangvu.Sieuthi.Models.SanPham>
+
+@{
+    ViewBag.Title = "Danh Sách Kết Quả Tra Cứu";
+    Layout = "~/Views/Shared/_LayoutHvu.cshtml";
+}
+
+<div class="bg-white rounded-2xl shadow-2xl p-8 max-w-6xl mx-auto my-16">
+
+    <a href="@Url.Action("Index", "TraCuu")" class="text-blue-500 hover:text-blue-700 font-bold text-lg mb-6 block flex items-center">
+        ← QUAY LẠI TRANG TRA CỨU
+    </a>
+    <h1 class="text-3xl font-extrabold text-gray-900 border-b pb-4 mb-6">
+        Tìm thấy @Model.Count sản phẩm cho "@ViewBag.SearchTerm"
+    </h1>
+
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
+        @foreach (var sanPham in Model)
+        {
+            <div class="border rounded-xl shadow-lg overflow-hidden transition-transform transform hover:scale-105 hover:shadow-xl">
+                <a href="@Url.Action("ChiTiet", "TraCuu", new { id = sanPham.MaSP })" class="block group">
+                    <div class="h-48 flex items-center justify-center bg-gray-100">
+                        <img src="@Url.Content(sanPham.HinhAnh ?? "~/Images/placeholder.png")"
+                             alt="@sanPham.TenSP"
+                             class="max-h-full max-w-full object-contain"
+                             onerror="this.src='https://via.placeholder.com/200?text=Khong+Anh'" />
+                    </div>
+
+                    <div class="p-4">
+                        <h3 class="text-lg font-semibold text-gray-800 truncate mb-2 group-hover:text-blue-600 transition">@sanPham.TenSP</h3>
+                        <p class="text-xl font-bold text-red-600">@String.Format("{0:0,0}", sanPham.GiaBan) đ</p>
+                        <p class="text-sm text-gray-500 mt-1">Mã: @sanPham.MaSP</p>
+                    </div>
+                </a>
+            </div>
+
+        }
+    </div>
+</div>

@@ -1,0 +1,203 @@
+﻿@model List<nguyenhoangvu.Sieuthi.Models.SanPham>
+@{
+    ViewBag.Title = "Quầy Thu Ngân";
+    Layout = null;
+}
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>POS - Hệ Thống Bán Hàng</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" />
+    <!-- Thêm thư viện jQuery để dùng AJAX cho dễ -->
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+</head>
+<body class="bg-gray-100 h-screen overflow-hidden flex flex-col">
+
+    <!-- HEADER -->
+    <div class="bg-blue-700 text-white p-3 flex justify-between items-center shadow-md shrink-0">
+        <div class="font-bold text-lg"><i class="fas fa-cash-register mr-2"></i> QUẦY THU NGÂN</div>
+        <div class="flex items-center gap-4">
+            <span><i class="fas fa-user-circle"></i> @ViewBag.TenNV</span>
+            <a href="@Url.Action("DangXuat", "KhachHang")" class="bg-red-500 hover:bg-red-600 px-3 py-1 rounded text-sm transition">Đăng xuất</a>
+        </div>
+    </div>
+
+    <div class="flex flex-1 overflow-hidden">
+
+        <!-- CỘT TRÁI: DANH SÁCH SẢN PHẨM -->
+        <div class="w-2/3 p-4 overflow-y-auto bg-gray-50 border-r">
+            <!-- Ô TÌM KIẾM -->
+            <div class="mb-4 relative">
+                <input type="text" id="txtSearch" onkeyup="hamTimKiem()" placeholder="Tìm món (Gõ tên hoặc giá)..." class="w-full p-3 pl-10 rounded-lg border shadow-sm focus:outline-none focus:ring-2 focus:ring-blue-500">
+                <i class="fas fa-search absolute left-3 top-3.5 text-gray-400"></i>
+            </div>
+
+            <!-- GRID SẢN PHẨM -->
+            <div class="grid grid-cols-3 gap-4" id="gridSanPham">
+                @foreach (var sp in Model)
+                {
+                    <!-- Thêm data- attribute để JS lấy thông tin -->
+                    <div class="product-item bg-white p-3 rounded-lg shadow hover:shadow-lg cursor-pointer transition border hover:border-blue-500 group"
+                         onclick="themVaoGio(@sp.MaSP, '@sp.TenSP', @sp.GiaBan)"
+                         data-name="@sp.TenSP">
+
+                        <div class="h-24 bg-gray-200 rounded mb-2 flex items-center justify-center text-gray-400">
+                            <i class="fas fa-box text-3xl"></i>
+                        </div>
+                        <h3 class="font-bold text-gray-800 text-sm truncate">@sp.TenSP</h3>
+                        <div class="flex justify-between items-center mt-2">
+                            <span class="text-red-600 font-bold">@string.Format("{0:N0}", sp.GiaBan)</span>
+                            <span class="text-xs bg-gray-200 px-2 py-1 rounded text-gray-600">Kho: @sp.SoLuongTon</span>
+                        </div>
+                        <button class="mt-2 w-full bg-blue-100 text-blue-700 text-sm font-bold py-1 rounded group-hover:bg-blue-600 group-hover:text-white transition">
+                            + Thêm
+                        </button>
+                    </div>
+                }
+            </div>
+        </div>
+
+        <!-- CỘT PHẢI: HÓA ĐƠN -->
+        <div class="w-1/3 bg-white flex flex-col shadow-xl z-10">
+            <div class="p-4 bg-gray-800 text-white font-bold flex justify-between">
+                <span><i class="fas fa-shopping-cart mr-2"></i> Hóa đơn tạm</span>
+                <span id="maDonHang">#DH-NEW</span>
+            </div>
+
+            <!-- DANH SÁCH GIỎ HÀNG (JS sẽ vẽ vào đây) -->
+            <div class="flex-1 overflow-y-auto p-4 space-y-3" id="listGioHang">
+                <div class="text-center text-gray-400 mt-10">
+                    <i class="fas fa-basket-shopping text-4xl mb-2"></i>
+                    <p>Chưa có sản phẩm nào</p>
+                </div>
+            </div>
+
+            <!-- TỔNG TIỀN & THANH TOÁN -->
+            <div class="p-4 bg-gray-50 border-t">
+                <div class="flex justify-between mb-2 text-sm">
+                    <span class="text-gray-600">Số lượng món:</span>
+                    <span class="font-bold" id="tongSoLuong">0</span>
+                </div>
+                <div class="flex justify-between mb-4 text-xl">
+                    <span class="font-bold text-gray-800">TỔNG CỘNG:</span>
+                    <span class="font-bold text-red-600" id="tongTien">0 đ</span>
+                </div>
+
+                <button onclick="thanhToan()" class="w-full bg-green-600 hover:bg-green-700 text-white font-bold py-4 rounded-lg shadow-lg text-lg transition flex items-center justify-center">
+                    <i class="fas fa-print mr-2"></i> THANH TOÁN & IN
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- JAVASCRIPT XỬ LÝ (QUAN TRỌNG) -->
+    <script>
+        // 1. Khai báo giỏ hàng (Mảng chứa sản phẩm)
+        var gioHang = [];
+
+        // 2. Hàm thêm sản phẩm vào giỏ
+        function themVaoGio(id, ten, gia) {
+            // Kiểm tra xem sản phẩm đã có trong giỏ chưa
+            var item = gioHang.find(x => x.id === id);
+
+            if (item) {
+                item.soLuong++; // Nếu có rồi thì tăng số lượng
+            } else {
+                // Chưa có thì thêm mới
+                gioHang.push({ id: id, ten: ten, gia: gia, soLuong: 1 });
+            }
+            capNhatGiaoDien(); // Vẽ lại giao diện
+        }
+
+        // 3. Hàm xóa sản phẩm
+        function xoaKhoiGio(id) {
+            gioHang = gioHang.filter(x => x.id !== id);
+            capNhatGiaoDien();
+        }
+
+        // 4. Hàm vẽ lại giao diện giỏ hàng
+        function capNhatGiaoDien() {
+            var html = "";
+            var tongTien = 0;
+            var tongSL = 0;
+
+            if (gioHang.length === 0) {
+                html = `<div class="text-center text-gray-400 mt-10"><p>Giỏ hàng trống</p></div>`;
+            }
+
+            gioHang.forEach(sp => {
+                var thanhTien = sp.soLuong * sp.gia;
+                tongTien += thanhTien;
+                tongSL += sp.soLuong;
+
+                html += `
+                    <div class="flex justify-between items-center border-b pb-2">
+                        <div>
+                            <p class="font-bold text-gray-800 text-sm">${sp.ten}</p>
+                            <p class="text-xs text-gray-500">${sp.gia.toLocaleString()} x ${sp.soLuong}</p>
+                        </div>
+                        <div class="text-right">
+                            <p class="font-bold text-gray-800">${thanhTien.toLocaleString()}</p>
+                            <button onclick="xoaKhoiGio(${sp.id})" class="text-red-500 text-xs hover:underline">Xóa</button>
+                        </div>
+                    </div>`;
+            });
+
+            // Gán HTML vào div
+            document.getElementById("listGioHang").innerHTML = html;
+            document.getElementById("tongSoLuong").innerText = tongSL;
+            document.getElementById("tongTien").innerText = tongTien.toLocaleString() + " đ";
+        }
+
+        // 5. Hàm Tìm Kiếm Sản Phẩm (Lọc ngay trên giao diện)
+        function hamTimKiem() {
+            var input = document.getElementById("txtSearch");
+            var filter = input.value.toUpperCase(); // Chuyển chữ hoa để so sánh
+            var container = document.getElementById("gridSanPham");
+            var items = container.getElementsByClassName("product-item");
+
+            for (var i = 0; i < items.length; i++) {
+                var name = items[i].getAttribute("data-name");
+                if (name.toUpperCase().indexOf(filter) > -1) {
+                    items[i].style.display = ""; // Hiện
+                } else {
+                    items[i].style.display = "none"; // Ẩn
+                }
+            }
+        }
+
+        // 6. HÀM THANH TOÁN (Gửi dữ liệu về Server)
+        function thanhToan() {
+            if (gioHang.length === 0) {
+                alert("Giỏ hàng đang trống!");
+                return;
+            }
+
+            if (!confirm("Xác nhận thanh toán đơn hàng này?")) return;
+
+            // Dùng AJAX gửi danh sách gioHang về Controller
+            $.ajax({
+                url: '/ThuNgan/LuuDonHang',
+                type: 'POST',
+                data: JSON.stringify(gioHang), // Chuyển mảng thành chuỗi JSON
+                contentType: 'application/json; charset=utf-8',
+                success: function (response) {
+                    if (response.success) {
+                        alert("✅ Thanh toán thành công! Mã đơn: " + response.maDH);
+                        gioHang = []; // Xóa giỏ
+                        capNhatGiaoDien(); // Reset giao diện
+                        // Ở đây có thể gọi lệnh in: window.print();
+                    } else {
+                        alert("❌ Lỗi: " + response.message);
+                    }
+                },
+                error: function () {
+                    alert("❌ Lỗi kết nối đến máy chủ!");
+                }
+            });
+        }
+    </script>
+</body>
+</html>

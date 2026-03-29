@@ -1,0 +1,98 @@
+﻿@using nguyenhoangvu.Sieuthi.Models
+@model DonHang
+@{
+    ViewBag.Title = "Chi Tiết Đơn Hàng #" + Model.MaDH;
+    Layout = null;
+    var listCT = ViewBag.ChiTiet as List<ChiTietDonHang>;
+}
+
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Chi Tiết Đơn #@Model.MaDH</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" />
+</head>
+<body class="bg-gray-100 font-sans pb-4 text-gray-700">
+
+    <div class="bg-gradient-to-r from-orange-600 to-red-500 text-white p-4 sticky top-0 z-50 shadow-lg flex items-center">
+        <a href="@Url.Action("Index", "Shipper")" class="mr-4 text-xl active:scale-95 transition">
+            <i class="fas fa-arrow-left"></i>
+        </a>
+        <div class="font-bold text-lg tracking-wide">CHI TIẾT ĐƠN #@Model.MaDH</div>
+    </div>
+
+    <div class="p-4 space-y-4">
+
+        <div class="bg-white rounded-xl shadow-md p-4 space-y-2">
+            <h3 class="font-bold text-lg text-gray-800 border-b pb-2 mb-2"><i class="fas fa-user-check mr-2 text-orange-500"></i> Thông tin giao nhận</h3>
+            <p class="text-sm">
+                <span class="font-semibold w-24 inline-block">Tên khách:</span> @Model.KhachHang.HoTen
+            </p>
+            <p class="text-sm">
+                <span class="font-semibold w-24 inline-block">SĐT:</span> <a href="tel:@Model.KhachHang.SDT" class="text-blue-600 underline">@Model.KhachHang.SDT</a>
+            </p>
+            <p class="text-sm">
+                <span class="font-semibold w-24 inline-block">Địa chỉ:</span> @Model.KhachHang.DiaChi
+            </p>
+            <p class="text-sm">
+                <span class="font-semibold w-24 inline-block">Ngày đặt:</span> @string.Format("{0:dd/MM/yyyy HH:mm}", Model.NgayDat)
+            </p>
+        </div>
+
+        <div class="bg-white rounded-xl shadow-md p-4 space-y-3">
+            <h3 class="font-bold text-lg text-gray-800 border-b pb-2 mb-2"><i class="fas fa-boxes mr-2 text-orange-500"></i> Sản phẩm (@listCT.Count)</h3>
+
+            @foreach (var ct in listCT)
+            {
+                <div class="flex justify-between items-center border-b border-dashed last:border-b-0 py-2">
+                    <div class="text-sm">
+                        <p class="font-semibold text-gray-800">@ct.SanPham.TenSP</p>
+                        <p class="text-xs text-gray-500">SL: @ct.SoLuong x @string.Format("{0:N0}đ", ct.DonGia)</p>
+                    </div>
+                    <p class="font-bold text-orange-600">@string.Format("{0:N0}đ", ct.SoLuong * ct.DonGia)</p>
+                </div>
+            }
+
+        <<div class="pt-3 border-t border-gray-200">
+    <div class="flex justify-between text-base font-bold text-gray-800">
+        <p>Tổng tiền đơn hàng:</p>
+        <p class="text-red-600">@string.Format("{0:N0}đ", Model.TongTien)</p>
+    </div>
+    <p class="text-xs font-semibold mt-2">
+        <span class="text-gray-600">Trạng thái thanh toán:</span>
+        @{
+            // Sử dụng Model.DaThanhToan và toán tử ?? false để tránh lỗi bool?
+            bool daThanhToan = Model.DaThanhToan ?? false;
+        }
+
+        @if (daThanhToan)
+        {
+            <span class="text-green-600">Đã thanh toán trước (Không thu tiền mặt)</span>
+        }
+        else
+        {
+            <span class="text-red-600 font-bold">CẦN THU TIỀN MẶT (@string.Format("{0:N0}đ", Model.TongTien))</span>
+        }
+    </p>
+</div>
+
+        </div>
+
+        <div class="flex gap-3 pt-3">
+            <a href="@Url.Action("GiaoThatBai", "Shipper", new { maDH = Model.MaDH })" onclick="return confirm('Xác nhận khách không nhận/bom hàng?')"
+               class="w-1/3 bg-white border-2 border-gray-200 text-gray-500 py-3 rounded-xl text-center font-bold text-sm hover:bg-gray-50 flex items-center justify-center active:scale-95 transition">
+                <i class="fas fa-times mr-1"></i> Thất bại
+            </a>
+
+            <a href="@Url.Action("XacNhanGiao", "Shipper", new { maDH = Model.MaDH })" onclick="return confirm('Đã nhận đủ @string.Format("{0:N0}đ", Model.TongTien) tiền mặt?')"
+               class="w-2/3 bg-gradient-to-r from-orange-500 to-red-500 text-white py-3 rounded-xl text-center font-bold shadow-lg shadow-orange-200 flex items-center justify-center active:scale-95 transition">
+                <i class="fas fa-check-circle mr-2"></i> HOÀN THÀNH
+            </a>
+        </div>
+    </div>
+
+</body>
+</html>

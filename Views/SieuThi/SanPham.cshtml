@@ -1,0 +1,102 @@
+﻿@using PagedList.Mvc;
+@using PagedList;
+@model PagedList.IPagedList<nguyenhoangvu.Sieuthi.Models.SanPham>
+
+@{
+    ViewBag.Title = ViewBag.TenDanhMuc;
+    Layout = "~/Views/Shared/_LayoutHvu.cshtml";
+}
+
+<style>
+    .pagination-container {
+        text-align: center;
+        margin-top: 30px;
+    }
+
+    .pagination {
+        display: inline-flex;
+        list-style: none;
+        padding: 0;
+    }
+
+        .pagination li {
+            margin: 0 4px;
+        }
+
+            .pagination li a, .pagination li span {
+                display: block;
+                padding: 8px 16px;
+                border: 1px solid #ddd;
+                border-radius: 4px;
+                color: #ea580c; /* Màu cam chủ đạo */
+                text-decoration: none;
+                background-color: white;
+                font-weight: bold;
+            }
+            /* Màu cho trang đang chọn */
+            .pagination li.active span {
+                background-color: #ea580c;
+                color: white;
+                border-color: #ea580c;
+            }
+
+            .pagination li a:hover {
+                background-color: #fff7ed;
+            }
+</style>
+
+<div class="container mx-auto py-8 px-4">
+    <h2 class="text-3xl font-bold text-orange-600 mb-6 border-b-2 border-orange-200 pb-2 text-center uppercase">
+        @ViewBag.TenDanhMuc
+    </h2>
+
+    @if (Model != null && Model.Count > 0)
+    {
+        <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6">
+            @foreach (var item in Model)
+            {
+                <div class="border rounded-lg shadow hover:shadow-lg transition p-4 bg-white flex flex-col">
+                    <div class="h-48 mb-4 flex items-center justify-center overflow-hidden rounded bg-gray-100">
+                        <img src="@item.HinhAnh" alt="@item.TenSP"
+                             class="object-cover h-full w-full hover:scale-110 transition duration-500"
+                             onerror="this.src='https://via.placeholder.com/300'" />
+                    </div>
+
+                    <div class="h-56 ...">
+                        <a href="@Url.Action("ChiTiet", "SieuThi", new { id = item.MaSP })">
+                            <img src="@item.HinhAnh" alt="@item.TenSP" class="..." />
+                        </a>
+                    </div>
+
+                    <p class="text-red-600 font-bold text-xl mb-4">
+                        @String.Format("{0:0,0} đ", item.GiaBan)
+                    </p>
+
+                    <div class="mt-auto">
+                        <a href="@Url.Action("ThemGioHang", "GioHang", new { iMaSP = item.MaSP, strURL = Request.Url.ToString() })"
+                           class="block w-full bg-orange-500 text-white py-2 rounded text-center hover:bg-orange-600 transition font-semibold shadow">
+                            <span class="mr-2">🛒</span> Thêm vào giỏ
+                        </a>
+                    </div>
+                </div>
+            }
+        </div>
+
+        <div class="mt-8 border-t pt-6">
+            <div class="text-center text-gray-500 mb-2 text-sm">
+                Trang @(Model.PageCount < Model.PageNumber ? 0 : Model.PageNumber) / @Model.PageCount
+            </div>
+
+            <div class="pagination-container">
+                @Html.PagedListPager(Model, page => Url.Action("SanPham", new { id = ViewBag.IdDanhMuc, page = page }))
+            </div>
+        </div>
+    }
+    else
+    {
+        <div class="text-center py-12">
+            <p class="text-gray-500 text-xl">Chưa có sản phẩm nào trong danh mục này.</p>
+            <a href="@Url.Action("Index", "SieuThi")" class="text-orange-500 hover:underline mt-2 inline-block">Quay lại trang chủ</a>
+        </div>
+    }
+</div>

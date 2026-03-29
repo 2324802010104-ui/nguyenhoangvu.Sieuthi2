@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<edmx:Edmx Version="3.0" xmlns:edmx="http://schemas.microsoft.com/ado/2009/11/edmx">
+ <!-- EF Designer content (DO NOT EDIT MANUALLY BELOW HERE) -->
+  <edmx:Designer xmlns="http://schemas.microsoft.com/ado/2009/11/edmx">
+    <!-- Diagram content (shape and connector positions) -->
+    <edmx:Diagrams>
+      <Diagram DiagramId="77749d2a2a634aeca9081a4cf8cd9efc" Name="Diagram1">
+        <EntityTypeShape EntityType="MiniMartDBModel.ChiTietDonHang" Width="1.5" PointX="5.25" PointY="5.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="MiniMartDBModel.ChiTietNhap" Width="1.5" PointX="5.25" PointY="2.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="MiniMartDBModel.DanhMuc" Width="1.5" PointX="0.75" PointY="6" IsExpanded="true" />
+        <EntityTypeShape EntityType="MiniMartDBModel.DonHang" Width="1.5" PointX="3" PointY="10.375" IsExpanded="true" />
+        <EntityTypeShape EntityType="MiniMartDBModel.GiaRieng" Width="1.5" PointX="5.25" PointY="8.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="MiniMartDBModel.KhachHang" Width="1.5" PointX="0.75" PointY="10" IsExpanded="true" />
+        <EntityTypeShape EntityType="MiniMartDBModel.LichSuCongNo" Width="1.5" PointX="3" PointY="14.625" IsExpanded="true" />
+        <EntityTypeShape EntityType="MiniMartDBModel.NhaCungCap" Width="1.5" PointX="7.75" PointY="0.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="MiniMartDBModel.NhanVien" Width="1.5" PointX="0.75" PointY="1.625" IsExpanded="true" />
+        <EntityTypeShape EntityType="MiniMartDBModel.PhieuNhap" Width="1.5" PointX="3" PointY="1.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="MiniMartDBModel.SanPham" Width="1.5" PointX="3" PointY="4.875" IsExpanded="true" />
+        <EntityTypeShape EntityType="MiniMartDBModel.YeuThich" Width="1.5" PointX="8.25" PointY="5.75" IsExpanded="true" />
+        <AssociationConnector Association="MiniMartDBModel.FK__ChiTietDon__MaDH__6E01572D" ManuallyRouted="false" />
+        <AssociationConnector Association="MiniMartDBModel.FK__ChiTietDon__MaSP__6EF57B66" ManuallyRouted="false" />
+        <AssociationConnector Association="MiniMartDBModel.FK__ChiTietNha__MaPN__6FE99F9F" ManuallyRouted="false" />
+        <AssociationConnector Association="MiniMartDBModel.FK__ChiTietNha__MaSP__70DDC3D8" ManuallyRouted="false" />
+        <AssociationConnector Association="MiniMartDBModel.FK__SanPham__MaDM__778AC167" ManuallyRouted="false" />
+        <AssociationConnector Association="MiniMartDBModel.FK__DonHang__MaKH__71D1E811" ManuallyRouted="false" />
+        <AssociationConnector Association="MiniMartDBModel.FK__DonHang__MaNV__72C60C4A" ManuallyRouted="false" />
+        <AssociationConnector Association="MiniMartDBModel.FK__GiaRieng__MaKH__73BA3083" ManuallyRouted="false" />
+        <AssociationConnector Association="MiniMartDBModel.FK__GiaRieng__MaSP__74AE54BC" ManuallyRouted="false" />
+        <AssociationConnector Association="MiniMartDBModel.FK__LichSuCong__MaKH__75A278F5" ManuallyRouted="false" />
+        <AssociationConnector Association="MiniMartDBModel.FK__YeuThich__MaKH__787EE5A0" ManuallyRouted="false" />
+        <AssociationConnector Association="MiniMartDBModel.FK__PhieuNhap__MaNV__76969D2E" ManuallyRouted="false" />
+        <AssociationConnector Association="MiniMartDBModel.FK__YeuThich__MaSP__797309D9" ManuallyRouted="false" />
+      </Diagram>
+    </edmx:Diagrams>
+  </edmx:Designer>
+</edmx:Edmx>

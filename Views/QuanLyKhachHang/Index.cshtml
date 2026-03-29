@@ -1,0 +1,85 @@
+﻿@model List<nguyenhoangvu.Sieuthi.Models.KhachHang>
+
+@{
+    ViewBag.Title = "Danh sách khách hàng";
+    Layout = "~/Views/Shared/_LayoutAdmin.cshtml";
+}
+
+<div class="bg-white shadow rounded-lg overflow-hidden">
+
+    <div class="p-4 border-b bg-gray-50 flex justify-between items-center">
+        <h2 class="text-xl font-bold text-gray-800">
+            <i class="fas fa-users text-orange-500 mr-2"></i> Danh sách thành viên
+        </h2>
+        <span class="bg-orange-100 text-orange-800 py-1 px-3 rounded-full text-xs font-bold">
+            Tổng cộng: @Model.Count thành viên
+        </span>
+    </div>
+
+    <table class="min-w-full leading-normal">
+        <thead>
+            <tr class="bg-gray-100 text-gray-600 uppercase text-xs font-semibold tracking-wider">
+                <th class="px-5 py-3 text-left border-b-2 border-gray-200">Mã KH</th>
+                <th class="px-5 py-3 text-left border-b-2 border-gray-200">Họ và Tên</th>
+                <th class="px-5 py-3 text-left border-b-2 border-gray-200">Thông tin liên hệ</th>
+                <th class="px-5 py-3 text-left border-b-2 border-gray-200">Địa chỉ</th>
+                <th class="px-5 py-3 text-center border-b-2 border-gray-200">Thao tác</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var item in Model)
+            {
+                <tr class="hover:bg-orange-50 transition duration-150">
+                    <td class="px-5 py-5 border-b border-gray-200 text-sm font-bold text-gray-500">
+                        #@item.MaKH
+                    </td>
+
+                    <td class="px-5 py-5 border-b border-gray-200 text-sm">
+                        <div class="flex items-center">
+                            <div class="flex-shrink-0 w-10 h-10 bg-gray-200 rounded-full flex items-center justify-center text-gray-500 font-bold">
+                                @item.HoTen.Substring(0, 1)
+                            </div>
+                            <div class="ml-3">
+                                <p class="text-gray-900 whitespace-no-wrap font-bold">
+                                    @item.HoTen
+                                </p>
+                                <p class="text-gray-500 text-xs">Thành viên</p>
+                            </div>
+                        </div>
+                    </td>
+
+                    <td class="px-5 py-5 border-b border-gray-200 text-sm">
+                        <p class="text-blue-600 font-semibold"><i class="fas fa-phone-alt text-xs mr-1"></i> @item.SDT</p>
+                        <p class="text-gray-500 text-xs mt-1"><i class="fas fa-envelope text-xs mr-1"></i> @item.Email</p>
+                    </td>
+
+                    <td class="px-5 py-5 border-b border-gray-200 text-sm text-gray-700">
+                        @if (!string.IsNullOrEmpty(item.DiaChi))
+                        {
+                            @item.DiaChi
+                        }
+                        else
+                        {
+                            <span class="italic text-gray-400">Chưa cập nhật</span>
+                        }
+                    </td>
+
+                    <td class="px-5 py-5 border-b border-gray-200 text-center text-sm">
+                        <a href="@Url.Action("Xoa", new { id = item.MaKH })"
+                           onclick="return confirm('CẢNH BÁO: Bạn có chắc muốn xóa khách hàng [@item.HoTen] không?');"
+                           class="text-red-500 hover:text-red-700 font-bold border border-red-500 hover:bg-red-50 px-3 py-1 rounded transition">
+                            <i class="fas fa-trash-alt"></i> Xóa
+                        </a>
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+
+    @if (Model.Count == 0)
+    {
+        <div class="p-10 text-center text-gray-500">
+            Hiện chưa có khách hàng nào đăng ký.
+        </div>
+    }
+</div>

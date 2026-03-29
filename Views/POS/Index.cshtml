@@ -1,0 +1,20 @@
+﻿<input id="barcodeInput" placeholder="Quét mã hoặc nhập tay" style="width:100%; font-size:24px; padding:10px;" />
+<button id="addBtn" style="width:100%; font-size:24px; padding:10px; margin-top:5px;">Thêm vào giỏ</button>
+
+<div id="cart" style="margin-top:10px;"></div>
+<!-- Nút in và input nhập IP máy in -->
+<input type="text" id="printerIp" placeholder="IP máy in Zebra" value="192.168.1.100" style="font-size:18px; padding:5px; width:300px;" />
+<button id="printBtn" style="font-size:20px; padding:10px; margin-top:10px;">In mã vạch</button>
+
+<script>
+    let cart = [];
+    document.getElementById('addBtn').addEventListener('click', () => {
+        let code = document.getElementById('barcodeInput').value;
+        if (!code) return;
+        cart.push(code);
+        document.getElementById('cart').innerHTML = cart.join('<br/>');
+        document.getElementById('barcodeInput').value = '';
+    });
+
+    // Touch-friendly: nút to, input to → dễ bấm trên tablet/màn hình cảm ứng
+</script>

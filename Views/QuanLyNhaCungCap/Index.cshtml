@@ -1,0 +1,44 @@
+﻿@model List<nguyenhoangvu.Sieuthi.Models.NhaCungCap>
+@{
+    ViewBag.Title = "Quản lý Nhà cung cấp";
+    Layout = "~/Views/Shared/_LayoutAdmin.cshtml";
+}
+
+<div class="bg-white shadow rounded-lg p-6">
+    <div class="flex justify-between items-center mb-4">
+        <h2 class="text-xl font-bold text-gray-800">Danh sách Nhà cung cấp</h2>
+        <a href="@Url.Action("TaoMoi")" class="bg-blue-600 text-white px-4 py-2 rounded font-bold hover:bg-blue-700 transition">
+            <i class="fas fa-plus mr-2"></i> Thêm mới
+        </a>
+    </div>
+
+    <table class="min-w-full leading-normal">
+        <thead>
+            <tr class="bg-gray-100 text-gray-800 uppercase text-sm">
+                <th class="px-5 py-3 border-b text-left">Mã NCC</th>
+                <th class="px-5 py-3 border-b text-left">Tên Nhà Cung Cấp</th>
+                <th class="px-5 py-3 border-b text-left">Địa chỉ</th>
+                <th class="px-5 py-3 border-b text-left">Số điện thoại</th>
+                <th class="px-5 py-3 border-b text-center">Thao tác</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var item in Model)
+            {
+                <tr class="hover:bg-gray-50 border-b">
+                    <td class="px-5 py-4 font-bold text-gray-600">#@item.MaNCC</td>
+                    <td class="px-5 py-4 font-bold text-blue-800">@item.TenNCC</td>
+                    <td class="px-5 py-4 text-sm">@item.DiaChi</td>
+                    <td class="px-5 py-4 text-sm font-bold text-gray-600">@item.SDT</td>
+                    <td class="px-5 py-4 text-center">
+                        <a href="@Url.Action("Xoa", new { id = item.MaNCC })"
+                           onclick="return confirm('Bạn có chắc muốn xóa nhà cung cấp này?');"
+                           class="text-red-500 hover:text-red-700 font-bold text-sm border border-red-500 px-2 py-1 rounded hover:bg-red-50">
+                            <i class="fas fa-trash"></i> Xóa
+                        </a>
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>

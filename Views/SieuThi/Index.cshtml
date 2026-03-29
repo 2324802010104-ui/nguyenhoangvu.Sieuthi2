@@ -1,0 +1,150 @@
+﻿@model List<nguyenhoangvu.Sieuthi.Models.SanPham>
+
+@{
+    ViewBag.Title = "Trang chủ - EMARKET";
+    Layout = "~/Views/Shared/_LayoutHvu.cshtml";
+}
+
+<div class="flex flex-col md:flex-row gap-6 mb-12">
+
+    <div class="hidden md:block w-1/4">
+
+        <div class="bg-white rounded-xl shadow-lg overflow-hidden border border-gray-200 mb-6">
+            <div class="bg-gray-800 text-white p-4 font-bold text-lg flex items-center">
+                <i class="fas fa-user-circle mr-2"></i> Cá nhân
+            </div>
+            <ul class="divide-y divide-gray-100">
+                <li>
+                    <a href="@Url.Action("LichSuDonHang", "KhachHang")" class="block px-4 py-4 hover:bg-orange-50 text-gray-700 hover:text-orange-600 font-bold transition flex items-center">
+                        <span class="mr-3 text-xl text-orange-500"><i class="fas fa-clipboard-list"></i></span>
+                        Đơn hàng của bạn
+                    </a>
+                </li>
+            </ul>
+        </div>
+
+        <div class="bg-white rounded-xl shadow-lg overflow-hidden border border-orange-100">
+            <div class="bg-orange-600 text-white p-4 font-bold text-lg flex items-center">
+                <svg class="w-6 h-6 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path></svg>
+                Danh mục
+            </div>
+            <ul class="divide-y divide-gray-100 max-h-[500px] overflow-y-auto">
+                <li><a href="@Url.Action("SanPham", "SieuThi", new { id = 1 })" class="block px-4 py-3 hover:bg-orange-50 hover:text-orange-600 transition flex items-center"><span class="mr-2">🥦</span> Rau củ quả</a></li>
+                <li><a href="@Url.Action("SanPham", "SieuThi", new { id = 2 })" class="block px-4 py-3 hover:bg-orange-50 hover:text-orange-600 transition flex items-center"><span class="mr-2">🥩</span> Thịt tươi sống</a></li>
+                <li><a href="@Url.Action("SanPham", "SieuThi", new { id = 3 })" class="block px-4 py-3 hover:bg-orange-50 hover:text-orange-600 transition flex items-center"><span class="mr-2">🐟</span> Hải sản tươi</a></li>
+                <li><a href="@Url.Action("SanPham", "SieuThi", new { id = 4 })" class="block px-4 py-3 hover:bg-orange-50 hover:text-orange-600 transition flex items-center"><span class="mr-2">🥤</span> Đồ uống</a></li>
+                <li><a href="@Url.Action("SanPham", "SieuThi", new { id = 5 })" class="block px-4 py-3 hover:bg-orange-50 hover:text-orange-600 transition flex items-center"><span class="mr-2">🍪</span> Bánh kẹo</a></li>
+                <li><a href="@Url.Action("SanPham", "SieuThi", new { id = 6 })" class="block px-4 py-3 hover:bg-orange-50 hover:text-orange-600 transition flex items-center"><span class="mr-2">🧂</span> Gia vị</a></li>
+                <li><a href="@Url.Action("SanPham", "SieuThi", new { id = 7 })" class="block px-4 py-3 hover:bg-orange-50 hover:text-orange-600 transition flex items-center"><span class="mr-2">🥛</span> Sữa & Chế phẩm</a></li>
+                <li><a href="@Url.Action("SanPham", "SieuThi", new { id = 8 })" class="block px-4 py-3 hover:bg-orange-50 hover:text-orange-600 transition flex items-center"><span class="mr-2">🥫</span> Đồ hộp</a></li>
+                <li><a href="@Url.Action("SanPham", "SieuThi", new { id = 9 })" class="block px-4 py-3 hover:bg-orange-50 hover:text-orange-600 transition flex items-center"><span class="mr-2">❄️</span> Thực phẩm đông lạnh</a></li>
+                <li><a href="@Url.Action("SanPham", "SieuThi", new { id = 10 })" class="block px-4 py-3 hover:bg-orange-50 hover:text-orange-600 transition flex items-center"><span class="mr-2">🧴</span> Hóa mỹ phẩm</a></li>
+            </ul>
+        </div>
+    </div>
+
+    <div class="w-full md:w-3/4 relative rounded-2xl overflow-hidden shadow-xl group">
+        <img src="https://images.unsplash.com/photo-1542838132-92c53300491e?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&q=80"
+             class="w-full h-full object-cover transform group-hover:scale-105 transition duration-700" alt="Banner Minimart" />
+
+        <div class="absolute inset-0 bg-gradient-to-r from-black via-transparent to-transparent opacity-70"></div>
+
+        <div class="absolute top-1/2 left-10 transform -translate-y-1/2 text-white max-w-lg">
+            <span class="bg-orange-500 text-white text-xs font-bold px-3 py-1 rounded-full uppercase mb-4 inline-block">
+                Khuyến mãi 50%
+            </span>
+
+            <h2 class="text-4xl md:text-5xl font-extrabold mb-4 leading-tight">
+                Thực phẩm sạch <br /> Cho mọi nhà
+            </h2>
+
+            @using (Html.BeginForm("TimKiem", "TraCuu", FormMethod.Post, new { @class = "flex bg-white rounded-full p-1 shadow-lg mb-6 max-w-sm" }))
+            {
+                <input type="text" name="maTimKiem" placeholder="Quét mã vạch hoặc nhập tên..."
+                       class="flex-grow px-4 py-2 rounded-l-full focus:outline-none text-gray-700 text-lg" required />
+
+                <button type="submit" class="bg-orange-600 text-white rounded-full px-6 py-2 font-bold hover:bg-orange-700 text-lg">
+                    Tìm
+                </button>
+            }
+
+            <div class="md:hidden mt-2">
+                <a href="@Url.Action("LichSuDonHang", "KhachHang")" class="text-white hover:text-orange-200 underline flex items-center gap-2 font-bold">
+                    <i class="fas fa-box-open"></i> Xem đơn hàng của tôi
+                </a>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="mb-12">
+    <div class="flex justify-between items-end mb-6 border-b border-gray-200 pb-2">
+        <h3 class="text-3xl font-bold text-gray-800">Sản phẩm mới</h3>
+        <a href="@Url.Action("SanPham", "SieuThi", new { id = 1 })" class="text-orange-600 font-semibold hover:underline">Xem tất cả ></a>
+    </div>
+
+    @if (Model != null && Model.Count > 0)
+    {
+        <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-6">
+            @foreach (var item in Model)
+            {
+                <div class="bg-white rounded-xl border border-gray-100 shadow-sm hover:shadow-xl transition-all duration-300 transform hover:-translate-y-1 flex flex-col h-full">
+                    <div class="h-48 overflow-hidden rounded-t-xl relative group">
+                        <a href="@Url.Action("ChiTiet", "SieuThi", new { id = item.MaSP })">
+                            <img src="@item.HinhAnh" alt="@item.TenSP"
+                                 class="w-full h-full object-cover transition duration-500 group-hover:scale-110"
+                                 onerror="this.src='https://via.placeholder.com/300'" />
+                        </a>
+
+                        <div class="absolute inset-0 bg-black bg-opacity-10 hidden group-hover:flex items-center justify-center transition">
+                            <a href="@Url.Action("ChiTiet", "SieuThi", new { id = item.MaSP })"
+                               class="bg-white text-gray-800 text-sm font-bold py-2 px-4 rounded-full shadow hover:bg-orange-500 hover:text-white transition">
+                                Chi tiết
+                            </a>
+                        </div>
+                    </div>
+
+                    <div class="p-4 flex flex-col flex-grow">
+                        <h4 class="font-bold text-gray-800 mb-1 truncate hover:text-orange-600 transition">
+                            <a href="@Url.Action("ChiTiet", "SieuThi", new { id = item.MaSP })">@item.TenSP</a>
+                        </h4>
+
+                        <div class="mt-auto">
+                            <div class="flex justify-between items-center mt-2">
+                                <span class="text-red-600 font-bold text-lg">@String.Format("{0:0,0} đ", item.GiaBan)</span>
+                                <span class="text-gray-400 text-xs line-through">@String.Format("{0:0,0}", (item.GiaBan ?? 0) * 1.2m)</span>
+                            </div>
+
+                            <a href="@Url.Action("ThemGioHang", "GioHang", new { iMaSP = item.MaSP, strURL = Request.Url.ToString() })"
+                               class="block w-full bg-orange-100 text-orange-600 font-bold text-center py-2 rounded-lg mt-3 hover:bg-orange-600 hover:text-white transition">
+                                Thêm vào giỏ
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            }
+        </div>
+    }
+    else
+    {
+        <p class="text-center text-gray-500 py-10">Đang cập nhật sản phẩm...</p>
+    }
+</div>
+
+<div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-16">
+    <div class="rounded-xl overflow-hidden shadow-lg relative group h-48 cursor-pointer">
+        <img src="https://images.unsplash.com/photo-1542838132-92c53300491e?ixlib=rb-4.0.3&w=800&q=80"
+             class="w-full h-full object-cover transform group-hover:scale-105 transition duration-700">
+        <div class="absolute inset-0 bg-black bg-opacity-30 flex items-center justify-center">
+            <h4 class="text-2xl font-bold text-white">Trái cây nhập khẩu</h4>
+        </div>
+    </div>
+
+    <div class="rounded-xl overflow-hidden shadow-lg relative group h-48 cursor-pointer">
+        <img src="https://images.unsplash.com/photo-1607301405390-d831c242f59b?ixlib=rb-4.0.3&w=800&q=80"
+             class="w-full h-full object-cover transform group-hover:scale-105 transition duration-700">
+        <div class="absolute inset-0 bg-black bg-opacity-30 flex items-center justify-center">
+            <h4 class="text-2xl font-bold text-white">Thịt bò thượng hạng</h4>
+        </div>
+    </div>
+</div>
